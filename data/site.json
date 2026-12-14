@@ -33,7 +33,7 @@
     }
   ],
   "contact": {
-    "email": "mindfulnesssensiblealtrauma@gmail.com",
+    "email": "lespiral@lespiral.cat",
     "instagram": "https://www.instagram.com/mindfulnesssensiblealtrauma/",
     "instagram_name": "@mindfulnesssensiblealtrauma",
     "online": "Todas las sesiones son online, por videollamada."
@@ -59,7 +59,7 @@
         "text": "Escríbenos para pedir una sesión. No hace falta que nos cuentes tu historia ni detalles de lo vivido: lo hablaremos en la sesión. Te orientamos sobre quién puede acompañarte mejor.",
         "button": {
           "text": "Escríbenos",
-          "href": "mailto:mindfulnesssensiblealtrauma@gmail.com?subject=Psicoterapia"
+          "href": "mailto:lespiral@lespiral.cat?subject=Psicoterapia"
         }
       },
       {
@@ -69,7 +69,7 @@
         "text": "Escríbenos y acordamos el día y la hora.",
         "button": {
           "text": "Escríbenos",
-          "href": "mailto:mindfulnesssensiblealtrauma@gmail.com?subject=Mindfulness%20sensible%20al%20trauma"
+          "href": "mailto:lespiral@lespiral.cat?subject=Mindfulness%20sensible%20al%20trauma"
         }
       },
       {
@@ -79,7 +79,7 @@
         "text": "Escríbenos y acordamos el día y la hora.",
         "button": {
           "text": "Escríbenos",
-          "href": "mailto:mindfulnesssensiblealtrauma@gmail.com?subject=Yoga%20sensible%20al%20trauma"
+          "href": "mailto:lespiral@lespiral.cat?subject=Yoga%20sensible%20al%20trauma"
         }
       }
     ]
@@ -93,7 +93,7 @@
     {
       "title": "Correo",
       "icon": "mail",
-      "href": "mailto:mindfulnesssensiblealtrauma@gmail.com"
+      "href": "mailto:lespiral@lespiral.cat"
     }
   ],
   "footer": {

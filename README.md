@@ -39,7 +39,7 @@ Preus i horaris: només els que l'Aleix hagi confirmat. Els horaris no surten a 
   "title": "El títol gran (h1)",
   "title_em": "la part en cursiva i verda",
   "lead": "Una frase sota el títol.",
-  "buttons": [{"text": "Escríbenos", "href": "mailto:mindfulnesssensiblealtrauma@gmail.com"}, {"text": "Cómo reservar", "href": "reservar"}],
+  "buttons": [{"text": "Escríbenos", "href": "mailto:lespiral@lespiral.cat"}, {"text": "Cómo reservar", "href": "reservar"}],
   "description": "El text dels cercadors.",
   "sections": [ ... ]
 }

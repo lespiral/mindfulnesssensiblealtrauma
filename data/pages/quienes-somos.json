@@ -12,6 +12,7 @@
         {
           "id": "aleix-boronat",
           "photo": "aleix-boronat.jpg",
+          "photo_alt": "Retrato de Aleix Boronat, un hombre de pelo rizado y barba, con camisa de cuadros, mirando a cámara.",
           "name": "Aleix Boronat",
           "role": "Terapeuta Gestalt. Profesor y mentor de mindfulness",
           "paragraphs": [
@@ -33,6 +34,7 @@
         {
           "id": "anna-vinas",
           "photo": "anna-vinas.jpg",
+          "photo_alt": "Retrato de Anna Viñas, una mujer de pelo castaño ondulado, sonriendo, con árboles al fondo.",
           "name": "Anna Viñas",
           "role": "Terapeuta Gestalt. Psicoterapia y yoga sensibles al trauma",
           "paragraphs": [

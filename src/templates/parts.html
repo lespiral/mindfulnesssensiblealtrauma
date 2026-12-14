@@ -233,7 +233,7 @@
       <ul class="team{% if s['items']|length <= 2 %} team--{{ s['items']|length }}{% endif %}">
         {% for m in s["items"] %}
         <li class="member reveal" id="{{ m.id or (m.name|lower|replace(' ', '-')) }}">
-          {{ img(m.photo, m.name, 'sq', 'member__photo') }}
+          {{ img(m.photo, m.photo_alt or m.name, 'sq', 'member__photo') }}
           <div class="member__body">
             <h3 class="member__name">{{ m.name }}</h3>
             {% if m.role %}<p class="member__role">{{ m.role }}</p>{% endif %}

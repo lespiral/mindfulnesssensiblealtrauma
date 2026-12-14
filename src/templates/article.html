@@ -1,5 +1,11 @@
 {% extends "base.html" %}
 {% from "parts.html" import article_cards, img with context %}
+{% block jsonld %}
+{# Article amb autor i data. Només es genera quan hi ha un article publicat a data/articles/. #}
+{% set art = {"@context": "https://schema.org", "@type": "Article", "headline": article.title, "datePublished": article.date, "author": {"@type": "Person", "name": article.author}, "publisher": {"@id": site.publish.url ~ "#organization"}, "inLanguage": "es"} %}
+{% if canonical %}{% set _ = art.update({"mainEntityOfPage": canonical}) %}{% endif %}
+  <script type="application/ld+json">{{ art|tojson }}</script>
+{% endblock %}
 {% block content %}
 {# Un article de data/articles/<adreça>.json: "title", "date", "author", "image", "body" (paràgrafs i {"h2": ...} / {"h3": ...} / {"note": ...}) #}
 <article class="article">

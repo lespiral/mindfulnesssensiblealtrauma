@@ -1,5 +1,12 @@
 {% extends "base.html" %}
 {% from "parts.html" import section, button, blobs with context %}
+{% block jsonld %}
+{# Dades estructurades (JSON-LD): només el que es veu a la web. Organization i WebSite; res de tipus mèdics, titulacions, valoracions, adreça ni telèfon (Guia de marca §1 i §5; document «13 Criteris SEO»). #}
+{% set org = {"@type": "Organization", "@id": site.publish.url ~ "#organization", "name": site.name, "url": site.publish.url, "description": site.description, "sameAs": [site.contact.instagram]} %}
+{% if logo %}{% set _ = org.update({"logo": site.publish.url ~ "assets/img/logo-512.png"}) %}{% endif %}
+{% set web = {"@type": "WebSite", "@id": site.publish.url ~ "#website", "url": site.publish.url, "name": site.name, "inLanguage": "es", "publisher": {"@id": site.publish.url ~ "#organization"}} %}
+  <script type="application/ld+json">{{ {"@context": "https://schema.org", "@graph": [org, web]}|tojson }}</script>
+{% endblock %}
 {% block content %}
 {# La portada ("home" a data/site.json): una etiqueta (kicker), el títol (title + title_em en cursiva), lead, actions, note; i les seccions. #}
 <section class="hero">

@@ -96,8 +96,58 @@
 {% endfor %}
 {%- endmacro %}
 
+{# Formulari de contacte (data/site.json, "contact_form"; src/site.js). Sense JavaScript només surt el correu.
+   Els noms dels camps són els que rep el servei Apps Script. #}
+{% macro contact_form(root) -%}
+{% set cf = site.contact_form %}{% set mail = site.contact.email %}
+<p class="cform__nojs" data-form-fallback>Escríbenos a <a href="mailto:{{ mail }}">{{ mail }}</a>.</p>
+<div class="cform" data-contact-form data-endpoint="{{ cf.endpoint }}" data-email="{{ mail }}" hidden>
+  <form class="cform__form" novalidate>
+    <div class="cform__field">
+      <label for="cf-nom">Nombre</label>
+      <input id="cf-nom" name="nom" type="text" autocomplete="name" required aria-describedby="cf-nom-e">
+      <p class="cform__error" id="cf-nom-e" data-msg="Escribe tu nombre." hidden></p>
+    </div>
+    <div class="cform__field">
+      <label for="cf-correu">Correo electrónico</label>
+      <input id="cf-correu" name="correu" type="email" autocomplete="email" required aria-describedby="cf-correu-e">
+      <p class="cform__error" id="cf-correu-e" data-msg="Escribe un correo válido, como nombre@ejemplo.com." hidden></p>
+    </div>
+    <div class="cform__field">
+      <label for="cf-telefon">Teléfono (opcional)</label>
+      <input id="cf-telefon" name="telefon" type="tel" autocomplete="tel">
+    </div>
+    <div class="cform__field">
+      <label for="cf-missatge">Mensaje</label>
+      <textarea id="cf-missatge" name="missatge" rows="5" required aria-describedby="cf-missatge-e"></textarea>
+      <p class="cform__error" id="cf-missatge-e" data-msg="Escribe tu mensaje." hidden></p>
+    </div>
+    <div class="cform__trap" aria-hidden="true">
+      <label for="cf-empresa">Empresa</label>
+      <input id="cf-empresa" name="empresa" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <input type="hidden" name="web" value="{{ cf.web }}">
+    <input type="hidden" name="lang" value="{{ cf.lang }}">
+    <input type="hidden" name="pagina" value="/reservar/">
+    <input type="hidden" name="t" value="0">
+    <div class="cform__field">
+      <div class="cform__check">
+        <input id="cf-privacitat" name="privacitat" type="checkbox" value="1" required aria-describedby="cf-privacitat-e">
+        <label for="cf-privacitat">{{ cf.privacy }}</label>
+      </div>
+      <p class="cform__error" id="cf-privacitat-e" data-msg="Marca la casilla de privacidad para poder enviar." hidden></p>
+    </div>
+    <p class="cform__status" role="status" aria-live="polite"></p>
+    <button class="btn btn--primary" type="submit">Enviar mensaje</button>
+    {{ privacy_line(root) }}
+  </form>
+  <p class="cform__done" tabindex="-1" hidden></p>
+</div>
+{%- endmacro %}
+
 {# Una secció de pàgina. Tipus: text, cards, pillars, list, steps, anchor, team, booking, contact, note, quote, cta, faq, video, articles (vegeu el README). #}
 {% macro section(s, root) -%}
+{% if s.type != 'form' or form_on %}
 {% set band = s.band or 'cream' %}
 {% set wide = s.type in ('cards', 'pillars', 'video', 'team', 'steps', 'contact', 'booking', 'anchor', 'articles', 'instagram') or (s.type == 'text' and s.image) %}
 <section class="band band--{{ band }} band--{{ s.type }}" id="{{ s.id }}"{% if s.title %} aria-labelledby="h-{{ s.id }}"{% endif %}>
@@ -186,10 +236,12 @@
           {% if k.meta %}<p><strong>{{ k.meta }}</strong></p>{% endif %}
           {% if k.text %}<p>{{ k.text }}</p>{% endif %}
           {% for p in k.paragraphs or [] %}<p>{{ p }}</p>{% endfor %}
-          {% if k.button %}<p class="actions actions--left">{{ button(k.button, root, 'btn--primary') }}</p>{{ privacy_line(root) }}{% endif %}
+          {% if k.button %}<p class="actions actions--left"{% if form_on and k.form_message %} data-form-message="{{ k.form_message }}"{% endif %}>{{ button(k.button, root, 'btn--primary') }}</p>{{ privacy_line(root) }}{% endif %}
         </div>
         {% endfor %}
       </div>
+    {% elif s.type == 'form' %}
+      {{ contact_form(root) }}
     {% elif s.type == 'faq' %}
       <div class="faqs">{% for q, a, qid in s["items"] %}{{ faq_item(q, a, qid) }}{% endfor %}</div>
     {% elif s.type == 'note' %}
@@ -253,4 +305,5 @@
   {% if s.panel %}</div>{% endif %}
   </div>
 </section>
+{% endif %}
 {%- endmacro %}

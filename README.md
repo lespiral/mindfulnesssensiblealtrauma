@@ -76,6 +76,14 @@ python3 build.py
 
 `aleix-boronat.jpg` i `anna-vinas.jpg` són fotos reals (quadrades, de la carpeta de fotos de col·laboradors del Drive), no d'IA.
 
+## Formulari de contacte
+
+Secció `form` a `data/pages/reservar.json`; la configuració és a `data/site.json`, `contact_form` (`endpoint`, `web`, `lang`, `privacy`). Envia a un servei propi fet amb Google Apps Script (no és en aquest repositori).
+
+El formulari **no surt** mentre falti `endpoint` o el text de privacitat (els botons de les targetes continuen obrint el correu). Vista prèvia: `MSAT_FORM_PREVIEW=1 python3 build.py` (no pugis aquest `docs/`).
+
+Per confirmar abans de publicar: els noms dels camps `telefon` i `privacitat` (i el valor `1`) que espera el servei, i un enviament de prova real.
+
 ## Instagram
 
 La secció `instagram` de la portada mostra els carrussels de @mindfulnesssensiblealtrauma automàticament amb Behold (behold.so) quan a `data/site.json` hi ha `instagram.feed_id`. Per activar-ho: l'Aleix crea un feed a behold.so connectant-hi el compte d'Instagram, copia l'ID del feed i es posa a `feed_id`. Mentre és buit, la secció només porta el botó «Seguir en Instagram».

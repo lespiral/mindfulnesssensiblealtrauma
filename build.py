@@ -16,7 +16,7 @@ El mateix sistema que espiralosona.com (lespiral/espiralosona): dades en JSON, p
 L'adreça pública i si la web ha de sortir als cercadors es configuren a data/site.json,
 a "publish": {"url": ..., "index": true/false}.
 """
-import json, re, shutil, sys, time, unicodedata
+import json, os, re, shutil, sys, time, unicodedata
 from pathlib import Path
 from urllib.parse import urlparse
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -30,7 +30,7 @@ ICONS = json.loads((SRC / "icons.json").read_text(encoding="utf-8"))
 
 # Tipus de secció que saben pintar les plantilles (src/templates/parts.html, macro «section»)
 SECTION_TYPES = {"text", "cards", "pillars", "list", "faq", "note", "cta", "contact", "booking", "anchor",
-                 "quote", "steps", "video", "team", "articles", "instagram"}
+                 "quote", "steps", "video", "team", "articles", "instagram", "form"}
 
 errors = []
 pending_imgs = {}     # fitxer → {"orig": ..., "pages": set()}
@@ -130,6 +130,13 @@ SITE_URL = site["publish"]["url"].rstrip("/") + "/"
 NOINDEX = not site["publish"].get("index", False)
 BASE = urlparse(SITE_URL).path or "/"   # /espiralosona/ a GitHub Pages, / amb domini propi
 
+# El formulari només surt quan té l'adreça del servei i el text de privacitat (o a la vista prèvia)
+cf = site.get("contact_form") or {}
+form_missing = [n for n, ok in (("l'adreça del servei", bool(cf.get("endpoint"))),
+                                ("el text de privacitat", bool(cf.get("privacy")) and "[PENDIENTE" not in cf.get("privacy", ""))) if not ok]
+form_preview = os.environ.get("MSAT_FORM_PREVIEW") == "1"
+form_on = not form_missing or form_preview
+
 home = site["home"]
 home["sections"] = prepare_sections(home.get("sections"), "data/site.json (home)")
 pages = []
@@ -215,7 +222,7 @@ env.filters["cap"] = cap
 env.filters["bold"] = bold
 env.filters["ytid"] = youtube_id
 env.globals.update(icon=icon, pic=pic, site=site, noindex=NOINDEX, version=str(int(time.time())), articles=articles,
-                   logo=(IMG / "logo.png").exists(), favicon=(IMG / "favicon-48.png").exists())
+                   form_on=form_on, logo=(IMG / "logo.png").exists(), favicon=(IMG / "favicon-48.png").exists())
 
 PAGES = []
 
@@ -305,3 +312,5 @@ for name, p in sorted(pending_imgs.items()):
 
 print(f"Fet: {len(pages) + 1} pàgines; {len(articles)} articles publicats ({n_future} programats); {n_redirects} adreces antigues redirigides; {len(pending_imgs)} imatges pendents; "
       f"{pending} marques [PENDENT]. adreça={SITE_URL} cercadors={'no' if NOINDEX else 'sí'}")
+if form_missing:
+    print(("VISTA PRÈVIA, no publicar: el formulari surt encara que falta " if form_preview else "El formulari NO surt a la web: falta ") + " i ".join(form_missing) + ".")

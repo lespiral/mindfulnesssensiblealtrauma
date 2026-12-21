@@ -12,6 +12,13 @@
       "id": "opciones"
     },
     {
+      "type": "form",
+      "band": "soft",
+      "id": "formulario",
+      "title": "Pide tu sesión",
+      "intro": "Te respondemos por correo y acordamos el día y la hora."
+    },
+    {
       "type": "steps",
       "band": "white",
       "title": "Después",

@@ -336,6 +336,30 @@ main{padding-top:var(--topbar)}
 .contact__card p+p{margin-top:8px}
 .contact__card .actions{margin-top:auto;padding-top:24px}
 
+/* Formulari de contacte (/reservar/) */
+.cform,.cform__nojs{max-width:640px;margin:0 auto}
+.cform{background:var(--paper);border:1px solid var(--cream-2);border-radius:var(--r-lg);padding:32px;box-shadow:var(--shadow)}
+.cform[hidden],.cform [hidden],.cform__nojs[hidden]{display:none}
+.cform__nojs{text-align:center}
+.cform__form{display:grid;gap:18px}
+.cform__field{display:grid;gap:6px}
+.cform label{font-weight:500;font-size:15.5px;color:var(--ink)}
+.cform input[type=text],.cform input[type=email],.cform input[type=tel],.cform textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--s500);border-radius:12px;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--sans)}
+.cform textarea{resize:vertical;min-height:130px}
+.cform [aria-invalid=true]{border-color:#9a3b2e!important}
+.cform__check{display:flex;gap:12px;align-items:flex-start;min-height:44px}
+.cform__check input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--s600)}
+.cform__check label{font-weight:400}
+.cform__error{color:#9a3b2e;font-size:14.5px}
+.cform__status:empty{margin-top:-18px}
+.cform__status{color:#9a3b2e;font-size:15.5px}
+.cform .btn{justify-self:start;min-height:48px}
+.cform .btn:disabled{opacity:.65;cursor:default;transform:none}
+.cform .option__privacy{grid-column:auto;margin:-6px 0 0}
+.cform__done{color:var(--ink);font-size:17px}
+.cform__trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:640px){.cform{padding:24px 20px}.cform .btn{justify-self:stretch}}
+
 /* Preguntes i vídeos (per si calen) */
 .faqs{display:grid;gap:12px}
 .faq{background:var(--paper);border:1px solid var(--cream-2);border-radius:var(--r)}

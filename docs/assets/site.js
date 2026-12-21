@@ -61,6 +61,106 @@
     document.addEventListener('visibilitychange', function () { if (document.hidden && timer) stop(); });
   });
 
+  // Formulari de contacte: envia al servei (Apps Script) i només diu «enviado» si respon {ok:true}.
+  // No desa res al navegador i envia sense galetes. Si falla, el text escrit es conserva.
+  Array.prototype.forEach.call(document.querySelectorAll('[data-contact-form]'), function (box) {
+    if (!window.fetch || !window.URLSearchParams || !window.FormData) return;
+    var form = box.querySelector('form');
+    var send = form.querySelector('[type=submit]');
+    var status = form.querySelector('.cform__status');
+    var done = box.querySelector('.cform__done');
+    var email = box.getAttribute('data-email');
+    var fields = ['nom', 'correu', 'missatge', 'privacitat'].map(function (n) { return form.elements[n]; });
+    var label = send.textContent, loaded = Date.now(), busy = false, prefill = '';
+    var failText = 'Ahora mismo no hemos podido enviar el mensaje. Tu texto sigue aquí. Escríbenos a ' + email + '.';
+
+    var fallback = document.querySelector('[data-form-fallback]');
+    if (fallback) fallback.hidden = true;
+    box.hidden = false;
+
+    function valid(el) {
+      if (el.type === 'checkbox') return el.checked;
+      var v = el.value.trim();
+      return el.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) : v !== '';
+    }
+    function mark(el, ok) {
+      var p = document.getElementById(el.getAttribute('aria-describedby'));
+      p.hidden = ok;
+      p.textContent = ok ? '' : p.getAttribute('data-msg');
+      if (ok) el.removeAttribute('aria-invalid'); else el.setAttribute('aria-invalid', 'true');
+    }
+    fields.forEach(function (el) {
+      el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', function () {
+        if (el.hasAttribute('aria-invalid') && valid(el)) mark(el, true);
+      });
+    });
+
+    function finish(message) {
+      busy = false;
+      send.disabled = false;
+      send.textContent = label;
+      status.textContent = message;
+    }
+    function result(data) {
+      if (data && data.ok === true) {
+        done.textContent = 'Mensaje enviado. Te hemos enviado un correo de confirmación a ' + form.elements.correu.value.trim() + '. Si no lo ves, mira la carpeta de spam.';
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+        return;
+      }
+      var code = data && data.error;
+      if (code === 'dades') finish('Revisa los campos marcados.');
+      else if (code === 'privacitat') finish('Marca la casilla de privacidad para poder enviar.');
+      else if (code === 'limit') finish('Hemos recibido demasiados envíos seguidos. Vuelve a probarlo dentro de un rato o escríbenos a ' + email + '.');
+      else finish(failText);
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+      var first = null;
+      fields.forEach(function (el) { var ok = valid(el); mark(el, ok); if (!ok && !first) first = el; });
+      if (first) { status.textContent = 'Revisa los campos marcados.'; first.focus(); return; }
+      busy = true;
+      status.textContent = '';
+      send.disabled = true;
+      send.textContent = 'Enviando…';
+      // El servei ignora els enviaments fets abans de 3 segons
+      setTimeout(function () {
+        form.elements.t.value = Math.floor((Date.now() - loaded) / 1000);
+        var ctl = window.AbortController ? new AbortController() : null;
+        var timer = ctl && setTimeout(function () { ctl.abort(); }, 30000);
+        fetch(box.getAttribute('data-endpoint'), {
+          method: 'POST', body: new URLSearchParams(new FormData(form)),
+          credentials: 'omit', signal: ctl ? ctl.signal : undefined
+        }).then(function (r) { return r.json(); })
+          .then(result, function () { finish(failText); })
+          .then(function () { clearTimeout(timer); });
+      }, Math.max(0, 3000 - (Date.now() - loaded)));
+    });
+
+    // Els botons «Escríbenos» de les targetes porten al formulari amb el missatge començat.
+    // Sense formulari (o sense JavaScript) continuen obrint el correu. No s'esborra res que la persona hagi escrit.
+    Array.prototype.forEach.call(document.querySelectorAll('[data-form-message] a'), function (a) {
+      a.addEventListener('click', function (e) {
+        if (form.hidden) return;
+        e.preventDefault();
+        var area = form.elements.missatge;
+        if (!area.value.trim() || area.value === prefill) {
+          prefill = a.parentNode.getAttribute('data-form-message');
+          area.value = prefill;
+          if (area.hasAttribute('aria-invalid')) mark(area, true);
+        }
+        var section = box.closest('section');
+        var title = section.querySelector('h2');
+        title.setAttribute('tabindex', '-1');
+        title.focus({ preventScroll: true });
+        section.scrollIntoView();
+      });
+    });
+  });
+
   // Vídeos de YouTube: la imatge es canvia pel vídeo en clicar (la pàgina no carrega YouTube fins aleshores)
   Array.prototype.forEach.call(document.querySelectorAll('[data-yt]'), function (a) {
     a.addEventListener('click', function (e) {

@@ -114,8 +114,10 @@
       <p class="cform__error" id="cf-email-e" data-msg="Escribe un correo válido, como nombre@ejemplo.com." hidden></p>
     </div>
     <div class="cform__field">
-      <label for="cf-telefon">Teléfono (opcional)</label>
-      <input id="cf-telefon" name="telefon" type="tel" autocomplete="tel">
+      <label for="cf-telefon">Teléfono</label>
+      <p class="cform__help" id="cf-telefon-h">Por si hace falta llamarte para responderte.</p>
+      <input id="cf-telefon" name="telefon" type="tel" autocomplete="tel" required aria-describedby="cf-telefon-h cf-telefon-e">
+      <p class="cform__error" id="cf-telefon-e" data-msg="Escribe tu teléfono." data-bad="Escribe un teléfono válido, con al menos 9 cifras." hidden></p>
     </div>
     <div class="cform__trap" aria-hidden="true">
       <label for="cf-empresa">Empresa</label>

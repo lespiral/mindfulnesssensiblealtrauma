@@ -351,6 +351,7 @@ main{padding-top:var(--topbar)}
 .cform__check input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--s600)}
 .cform__check label{font-weight:400}
 .cform__opt{color:var(--muted)}
+.cform__help{color:var(--muted);font-size:14.5px;margin:0}
 .cform__error{color:#9a3b2e;font-size:14.5px}
 .cform__status:empty{margin-top:-18px}
 .cform__status{color:#9a3b2e;font-size:15.5px}

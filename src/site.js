@@ -70,7 +70,7 @@
     var status = form.querySelector('.cform__status');
     var done = box.querySelector('.cform__done');
     var email = box.getAttribute('data-email');
-    var fields = ['nom', 'email', 'privacitat'].map(function (n) { return form.elements[n]; });
+    var fields = ['nom', 'email', 'telefon', 'privacitat'].map(function (n) { return form.elements[n]; });
     var label = send.textContent, loaded = Date.now(), busy = false;
     var failText = 'Ahora mismo no hemos podido enviar el mensaje. Tus datos siguen aquí. Escríbenos a ' + email + '.';
 
@@ -81,12 +81,18 @@
     function valid(el) {
       if (el.type === 'checkbox') return el.checked;
       var v = el.value.trim();
+      if (el.type === 'tel') {
+        // De 9 a 15 xifres; s'admeten espais, +, guions, punts i parèntesis
+        var n = v.replace(/\D/g, '').length;
+        return /^[0-9+().\s-]+$/.test(v) && n >= 9 && n <= 15;
+      }
       return el.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) : v !== '';
     }
     function mark(el, ok) {
-      var p = document.getElementById(el.getAttribute('aria-describedby'));
+      var p = document.getElementById(el.id + '-e');
       p.hidden = ok;
-      p.textContent = ok ? '' : p.getAttribute('data-msg');
+      // data-bad: missatge quan hi ha alguna cosa escrita però no és vàlida
+      p.textContent = ok ? '' : (el.value.trim() && p.getAttribute('data-bad')) || p.getAttribute('data-msg');
       if (ok) el.removeAttribute('aria-invalid'); else el.setAttribute('aria-invalid', 'true');
     }
     fields.forEach(function (el) {

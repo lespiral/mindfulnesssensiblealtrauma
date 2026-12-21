@@ -14,7 +14,7 @@
         {
           "h": "Última actualización",
           "paragraphs": [
-            "22 de noviembre de 2026"
+            "21 de diciembre de 2026"
           ]
         },
         {
@@ -37,8 +37,22 @@
           "h": "Qué datos recogemos",
           "list": [
             "**Al visitar la web:** el servidor que la aloja recibe tu dirección IP y datos técnicos del navegador para poder mostrar la página. No los usamos para identificarte. La web está alojada en GitHub Pages (GitHub, Inc., Estados Unidos).",
-            "**Al escribirnos:** tu nombre, tu correo y lo que quieras contarnos. No hace falta que nos cuentes tu historia ni nada sobre tu salud.",
+            "**Al escribirnos:** tu nombre, tu correo, el teléfono si quieres ponerlo y lo que quieras contarnos. No hace falta que nos cuentes tu historia ni nada sobre tu salud.",
             "**Si haces sesiones:** tu nombre, tu correo, el día y la hora de las sesiones y los datos necesarios para la factura. Si pagas por transferencia, tu banco nos facilita los datos de la transferencia (nombre de quien paga y cuenta de origen). No tomamos notas ni guardamos ningún registro de lo que hablamos en las sesiones."
+          ]
+        },
+        {
+          "h": "Formulario de contacto",
+          "paragraphs": [
+            "Si nos pides una sesión con el formulario de esta web, recogemos tu nombre, tu correo y el teléfono (solo si quieres ponerlo). El formulario no te pide que cuentes nada: envía un mensaje fijo para que te contactemos. Junto con él se envían datos técnicos: la web, el idioma, la página desde la que escribes y los segundos que has tardado en enviarlo. Estos últimos también sirven para frenar el correo basura.",
+            "Usamos estos datos para responderte y, si quieres, acordar una sesión, porque nos lo pides (artículo 6.1.b del RGPD). Enviar el formulario no te apunta a ninguna lista de envíos, salvo que marques la casilla de información (ver «Información por correo»).",
+            "El formulario funciona con Google Apps Script, un servicio de Google: al enviarlo, tu navegador se conecta a Google. El aviso llega a mindfulnesssensiblealtrauma@gmail.com, un correo que solo lee Aleix Boronat, y tú recibes uno automático de confirmación. El formulario no guarda el mensaje en ninguna base de datos: queda en los correos. Guardamos este mensaje el mismo tiempo que las demás consultas (ver «Cuánto tiempo los guardamos»)."
+          ]
+        },
+        {
+          "h": "Información por correo",
+          "paragraphs": [
+            "Si marcas la casilla, usamos tu nombre y tu correo para enviarte información de cursos y actividades de L'Espiral - Elara Social. Lo hacemos porque consientes (artículo 6.1.a del RGPD y artículo 21 de la LSSI). Es voluntario. Puedes darte de baja cuando quieras respondiendo BAJA o escribiendo a lespiral@lespiral.cat. Guardamos tu correo en la lista hasta que te des de baja."
           ]
         },
         {
@@ -55,7 +69,7 @@
         {
           "h": "Quién más accede a tus datos",
           "paragraphs": [
-            "Solo las empresas de los servicios que usamos, para prestarnos el servicio: Google (correo y videollamadas con Google Meet), GitHub (alojamiento de la web) y el banco con el que cobramos. No los vendemos ni los cedemos a nadie para otras finalidades. Algunos de estos servicios pueden tratar datos fuera de la Unión Europea, por ejemplo en Estados Unidos; sus políticas de privacidad explican las garantías que aplican."
+            "Solo las empresas de los servicios que usamos, para prestarnos el servicio: Google (correo, formulario de contacto y videollamadas con Google Meet), GitHub (alojamiento de la web) y el banco con el que cobramos. No los vendemos ni los cedemos a nadie para otras finalidades. Algunos de estos servicios pueden tratar datos fuera de la Unión Europea, por ejemplo en Estados Unidos; sus políticas de privacidad explican las garantías que aplican."
           ]
         },
         {

@@ -78,11 +78,11 @@ python3 build.py
 
 ## Formulari de contacte
 
-Secció `form` a `data/pages/reservar.json`; la configuració és a `data/site.json`, `contact_form` (`endpoint`, `web`, `lang`, `privacy`). Envia a un servei propi fet amb Google Apps Script (no és en aquest repositori).
+Secció `form` a `data/pages/reservar.json`; la configuració és a `data/site.json`, `contact_form` (`endpoint`, `web`, `lang`, `email`, `note`, `privacy`, `info`, `message`, `button`). Envia a un servei propi fet amb Google Apps Script (no és en aquest repositori).
 
-El formulari **no surt** mentre falti `endpoint` o el text de privacitat (els botons de les targetes continuen obrint el correu). Vista prèvia: `MSAT_FORM_PREVIEW=1 python3 build.py` (no pugis aquest `docs/`).
+Sense camp de missatge (advocada, 21/12/2026): només nom, correu i telèfon; `message` s'envia ocult perquè el servei exigeix un missatge. Camps: `web`, `lang`, `nom`, `email`, `telefon`, `missatge`, `pagina`, `privacitat`, `novetats` (casella opcional, sense marcar), `empresa` (trampa) i `t`. La bústia `email` només la llegeix l'Aleix; la confirmació automàtica surt del compte de l'script.
 
-Camps que s'envien (confirmats per l'«Assistent de gestió i continuïtat» el 21/12/2026): `web`, `lang`, `nom`, `email`, `telefon`, `missatge`, `pagina`, `privacitat`, `empresa` (trampa) i `t`. El camp opcional `novetats` del servei no s'usa. La bústia que rep i respon és `contact_form.email`; la confirmació automàtica surt del compte de l'script (lespiral@lespiral.cat). Per fer abans de publicar: el text de privacitat i un enviament de prova real.
+El formulari no surt si falta `endpoint` o `privacy`. **No passis la branca a main sense el «publica» de l'Aleix** (vol publicar els formularis de totes les webs alhora). La política de privacitat es publica amb el formulari.
 
 ## Instagram
 

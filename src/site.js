@@ -62,7 +62,7 @@
   });
 
   // Formulari de contacte: envia al servei (Apps Script) i només diu «enviado» si respon {ok:true}.
-  // No desa res al navegador i envia sense galetes. Si falla, el text escrit es conserva.
+  // No desa res al navegador i envia sense galetes. Si falla, el que s'ha escrit es conserva.
   Array.prototype.forEach.call(document.querySelectorAll('[data-contact-form]'), function (box) {
     if (!window.fetch || !window.URLSearchParams || !window.FormData) return;
     var form = box.querySelector('form');
@@ -70,9 +70,9 @@
     var status = form.querySelector('.cform__status');
     var done = box.querySelector('.cform__done');
     var email = box.getAttribute('data-email');
-    var fields = ['nom', 'email', 'missatge', 'privacitat'].map(function (n) { return form.elements[n]; });
-    var label = send.textContent, loaded = Date.now(), busy = false, prefill = '';
-    var failText = 'Ahora mismo no hemos podido enviar el mensaje. Tu texto sigue aquí. Escríbenos a ' + email + '.';
+    var fields = ['nom', 'email', 'privacitat'].map(function (n) { return form.elements[n]; });
+    var label = send.textContent, loaded = Date.now(), busy = false;
+    var failText = 'Ahora mismo no hemos podido enviar el mensaje. Tus datos siguen aquí. Escríbenos a ' + email + '.';
 
     var fallback = document.querySelector('[data-form-fallback]');
     if (fallback) fallback.hidden = true;
@@ -140,18 +140,12 @@
       }, Math.max(0, 3000 - (Date.now() - loaded)));
     });
 
-    // Els botons «Escríbenos» de les targetes porten al formulari amb el missatge començat.
-    // Sense formulari (o sense JavaScript) continuen obrint el correu. No s'esborra res que la persona hagi escrit.
-    Array.prototype.forEach.call(document.querySelectorAll('[data-form-message] a'), function (a) {
+    // Els botons «Escríbenos» de les targetes porten al formulari.
+    // Sense formulari (o sense JavaScript) continuen obrint el correu.
+    Array.prototype.forEach.call(document.querySelectorAll('[data-to-form] a'), function (a) {
       a.addEventListener('click', function (e) {
         if (form.hidden) return;
         e.preventDefault();
-        var area = form.elements.missatge;
-        if (!area.value.trim() || area.value === prefill) {
-          prefill = a.parentNode.getAttribute('data-form-message');
-          area.value = prefill;
-          if (area.hasAttribute('aria-invalid')) mark(area, true);
-        }
         var section = box.closest('section');
         var title = section.querySelector('h2');
         title.setAttribute('tabindex', '-1');

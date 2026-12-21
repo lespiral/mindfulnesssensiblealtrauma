@@ -117,15 +117,11 @@
       <label for="cf-telefon">Teléfono (opcional)</label>
       <input id="cf-telefon" name="telefon" type="tel" autocomplete="tel">
     </div>
-    <div class="cform__field">
-      <label for="cf-missatge">Mensaje</label>
-      <textarea id="cf-missatge" name="missatge" rows="5" required aria-describedby="cf-missatge-e"></textarea>
-      <p class="cform__error" id="cf-missatge-e" data-msg="Escribe tu mensaje." hidden></p>
-    </div>
     <div class="cform__trap" aria-hidden="true">
       <label for="cf-empresa">Empresa</label>
       <input id="cf-empresa" name="empresa" type="text" tabindex="-1" autocomplete="off">
     </div>
+    <input type="hidden" name="missatge" value="{{ cf.message }}">
     <input type="hidden" name="web" value="{{ cf.web }}">
     <input type="hidden" name="lang" value="{{ cf.lang }}">
     <input type="hidden" name="pagina" value="/reservar/">
@@ -137,8 +133,12 @@
       </div>
       <p class="cform__error" id="cf-privacitat-e" data-msg="Marca la casilla de privacidad para poder enviar." hidden></p>
     </div>
+    <div class="cform__check">
+      <input id="cf-novetats" name="novetats" type="checkbox" value="1">
+      <label for="cf-novetats">{{ cf.info }} <span class="cform__opt">(opcional)</span></label>
+    </div>
     <p class="cform__status" role="status" aria-live="polite"></p>
-    <button class="btn btn--primary" type="submit">Enviar mensaje</button>
+    <button class="btn btn--primary" type="submit">{{ cf.button }}</button>
     <p class="option__privacy">{{ cf.note }}<a href="{{ root }}{{ pv.slug }}/">{{ cf.note_link }}</a>.</p>
   </form>
   <p class="cform__done" tabindex="-1" hidden></p>
@@ -236,7 +236,7 @@
           {% if k.meta %}<p><strong>{{ k.meta }}</strong></p>{% endif %}
           {% if k.text %}<p>{{ k.text }}</p>{% endif %}
           {% for p in k.paragraphs or [] %}<p>{{ p }}</p>{% endfor %}
-          {% if k.button %}<p class="actions actions--left"{% if form_on and k.form_message %} data-form-message="{{ k.form_message }}"{% endif %}>{{ button(k.button, root, 'btn--primary') }}</p>{{ privacy_line(root) }}{% endif %}
+          {% if k.button %}<p class="actions actions--left"{% if form_on and k.to_form %} data-to-form{% endif %}>{{ button(k.button, root, 'btn--primary') }}</p>{{ privacy_line(root) }}{% endif %}
         </div>
         {% endfor %}
       </div>

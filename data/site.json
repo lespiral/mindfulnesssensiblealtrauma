@@ -61,7 +61,7 @@
           "text": "Escríbenos",
           "href": "mailto:lespiral@lespiral.cat?subject=Psicoterapia"
         },
-        "form_message": "Quiero pedir una sesión de Psicoterapia Humanista Sensible al Trauma."
+        "to_form": true
       },
       {
         "icon": "sun",
@@ -72,7 +72,7 @@
           "text": "Escríbenos",
           "href": "mailto:lespiral@lespiral.cat?subject=Mindfulness%20sensible%20al%20trauma"
         },
-        "form_message": "Quiero pedir una sesión de Mindfulness Sensible al Trauma."
+        "to_form": true
       },
       {
         "icon": "flower-lotus",
@@ -83,7 +83,7 @@
           "text": "Escríbenos",
           "href": "mailto:lespiral@lespiral.cat?subject=Yoga%20sensible%20al%20trauma"
         },
-        "form_message": "Quiero pedir una sesión de Yoga Sensible al Trauma."
+        "to_form": true
       }
     ]
   },
@@ -95,7 +95,10 @@
     "email": "mindfulnesssensiblealtrauma@gmail.com",
     "note": "Usamos tus datos para responderte. Más información y tus derechos en la ",
     "note_link": "Política de privacidad",
-    "privacy": "[PENDIENTE: texto de privacidad]"
+    "privacy": "He leído y acepto la política de privacidad.",
+    "info": "Quiero recibir por correo información de cursos y actividades de L'Espiral - Elara Social. Puede incluir descuentos, acceso preferente a cursos y recursos gratuitos. Puedo darme de baja cuando quiera.",
+    "message": "Quiero que me contactéis para una sesión.",
+    "button": "Pedir sesión"
   },
   "social": [
     {

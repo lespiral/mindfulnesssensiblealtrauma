@@ -82,7 +82,7 @@ Secció `form` a `data/pages/reservar.json`; la configuració és a `data/site.j
 
 El formulari **no surt** mentre falti `endpoint` o el text de privacitat (els botons de les targetes continuen obrint el correu). Vista prèvia: `MSAT_FORM_PREVIEW=1 python3 build.py` (no pugis aquest `docs/`).
 
-Per confirmar abans de publicar: els noms dels camps `telefon` i `privacitat` (i el valor `1`) que espera el servei, i un enviament de prova real.
+Camps que s'envien (confirmats per l'«Assistent de gestió i continuïtat» el 21/12/2026): `web`, `lang`, `nom`, `email`, `telefon`, `missatge`, `pagina`, `privacitat`, `empresa` (trampa) i `t`. El camp opcional `novetats` del servei no s'usa. La bústia que rep i respon és `contact_form.email`; la confirmació automàtica surt del compte de l'script (lespiral@lespiral.cat). Per fer abans de publicar: el text de privacitat i un enviament de prova real.
 
 ## Instagram
 

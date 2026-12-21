@@ -70,7 +70,7 @@
     var status = form.querySelector('.cform__status');
     var done = box.querySelector('.cform__done');
     var email = box.getAttribute('data-email');
-    var fields = ['nom', 'correu', 'missatge', 'privacitat'].map(function (n) { return form.elements[n]; });
+    var fields = ['nom', 'email', 'missatge', 'privacitat'].map(function (n) { return form.elements[n]; });
     var label = send.textContent, loaded = Date.now(), busy = false, prefill = '';
     var failText = 'Ahora mismo no hemos podido enviar el mensaje. Tu texto sigue aquí. Escríbenos a ' + email + '.';
 
@@ -103,7 +103,7 @@
     }
     function result(data) {
       if (data && data.ok === true) {
-        done.textContent = 'Mensaje enviado. Te hemos enviado un correo de confirmación a ' + form.elements.correu.value.trim() + '. Si no lo ves, mira la carpeta de spam.';
+        done.textContent = 'Mensaje enviado. Te hemos enviado un correo de confirmación a ' + form.elements.email.value.trim() + '. Si no lo ves, mira la carpeta de spam.';
         form.hidden = true;
         done.hidden = false;
         done.focus();

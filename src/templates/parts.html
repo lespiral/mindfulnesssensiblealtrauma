@@ -99,7 +99,7 @@
 {# Formulari de contacte (data/site.json, "contact_form"; src/site.js). Sense JavaScript només surt el correu.
    Els noms dels camps són els que rep el servei Apps Script. #}
 {% macro contact_form(root) -%}
-{% set cf = site.contact_form %}{% set mail = site.contact.email %}
+{% set cf = site.contact_form %}{% set mail = cf.email %}{% set pv = site.booking.privacy %}
 <p class="cform__nojs" data-form-fallback>Escríbenos a <a href="mailto:{{ mail }}">{{ mail }}</a>.</p>
 <div class="cform" data-contact-form data-endpoint="{{ cf.endpoint }}" data-email="{{ mail }}" hidden>
   <form class="cform__form" novalidate>
@@ -109,9 +109,9 @@
       <p class="cform__error" id="cf-nom-e" data-msg="Escribe tu nombre." hidden></p>
     </div>
     <div class="cform__field">
-      <label for="cf-correu">Correo electrónico</label>
-      <input id="cf-correu" name="correu" type="email" autocomplete="email" required aria-describedby="cf-correu-e">
-      <p class="cform__error" id="cf-correu-e" data-msg="Escribe un correo válido, como nombre@ejemplo.com." hidden></p>
+      <label for="cf-email">Correo electrónico</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-e">
+      <p class="cform__error" id="cf-email-e" data-msg="Escribe un correo válido, como nombre@ejemplo.com." hidden></p>
     </div>
     <div class="cform__field">
       <label for="cf-telefon">Teléfono (opcional)</label>
@@ -139,7 +139,7 @@
     </div>
     <p class="cform__status" role="status" aria-live="polite"></p>
     <button class="btn btn--primary" type="submit">Enviar mensaje</button>
-    {{ privacy_line(root) }}
+    <p class="option__privacy">{{ cf.note }}<a href="{{ root }}{{ pv.slug }}/">{{ cf.note_link }}</a>.</p>
   </form>
   <p class="cform__done" tabindex="-1" hidden></p>
 </div>

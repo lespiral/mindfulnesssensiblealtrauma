@@ -22,7 +22,7 @@
           "list": [
             "Puedes visitar la web sin darnos ningún dato personal.",
             "No usamos cookies que debas aceptar.",
-            "Si nos escribes, usamos tus datos solo para responderte y organizar las sesiones.",
+            "Si nos escribes, usamos tus datos para responderte y organizar las sesiones. Solo te enviamos información de actividades si das tu consentimiento.",
             "No te pedimos información sobre tu salud ni detalles de lo vivido para pedir una sesión.",
             "No vendemos ni cedemos tus datos a nadie."
           ]
@@ -46,7 +46,7 @@
           "paragraphs": [
             "Si nos pides una sesión con el formulario de esta web, recogemos tu nombre, tu correo y el teléfono (solo si quieres ponerlo). El formulario no te pide que cuentes nada: envía un mensaje fijo para que te contactemos. Junto con él se envían datos técnicos: la web, el idioma, la página desde la que escribes y los segundos que has tardado en enviarlo. Estos últimos también sirven para frenar el correo basura.",
             "Usamos estos datos para responderte y, si quieres, acordar una sesión, porque nos lo pides (artículo 6.1.b del RGPD). Enviar el formulario no te apunta a ninguna lista de envíos, salvo que marques la casilla de información (ver «Información por correo»).",
-            "El formulario funciona con Google Apps Script, un servicio de Google: al enviarlo, tu navegador se conecta a Google. El aviso llega a mindfulnesssensiblealtrauma@gmail.com, un correo que solo lee Aleix Boronat, y tú recibes uno automático de confirmación. El formulario no guarda el mensaje en ninguna base de datos: queda en los correos. Guardamos este mensaje el mismo tiempo que las demás consultas (ver «Cuánto tiempo los guardamos»)."
+            "El formulario funciona con Google Apps Script, un servicio de Google: al enviarlo, tu navegador se conecta a Google. Nos llega un correo con tu mensaje y tú recibes uno automático de confirmación. El formulario no guarda el mensaje en ninguna base de datos: queda en los correos. Guardamos este mensaje el mismo tiempo que las demás consultas (ver «Cuánto tiempo los guardamos»). Los avisos del formulario llegan a la cuenta mindfulnesssensiblealtrauma@gmail.com, de Google, que solo lee Aleix Boronat."
           ]
         },
         {
@@ -75,7 +75,7 @@
         {
           "h": "Cuánto tiempo los guardamos",
           "list": [
-            "Consultas que no acaban en sesión: el tiempo de responderlas y, como máximo, dos años.",
+            "Consultas que no acaban en sesión: el tiempo de responderlas y, como máximo, dos años desde el último mensaje.",
             "Personas que hacen sesiones: mientras haya relación y hasta tres años después de la última sesión.",
             "Facturas: seis años, como exige la ley."
           ]

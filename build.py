@@ -130,12 +130,13 @@ SITE_URL = site["publish"]["url"].rstrip("/") + "/"
 NOINDEX = not site["publish"].get("index", False)
 BASE = urlparse(SITE_URL).path or "/"   # /espiralosona/ a GitHub Pages, / amb domini propi
 
-# El formulari només surt quan té l'adreça del servei i el text de privacitat (o a la vista prèvia)
+# El formulari només surt quan té l'adreça del servei i el text de privacitat i no està amagat
+# (data/site.json, contact_form.show), o a la vista prèvia
 cf = site.get("contact_form") or {}
 form_missing = [n for n, ok in (("l'adreça del servei", bool(cf.get("endpoint"))),
                                 ("el text de privacitat", bool(cf.get("privacy")) and "[PENDIENTE" not in cf.get("privacy", ""))) if not ok]
 form_preview = os.environ.get("MSAT_FORM_PREVIEW") == "1"
-form_on = not form_missing or form_preview
+form_on = (not form_missing and cf.get("show", True)) or form_preview
 
 home = site["home"]
 home["sections"] = prepare_sections(home.get("sections"), "data/site.json (home)")
@@ -147,6 +148,10 @@ for f in sorted((DATA / "pages").glob("*.json")):
         errors.append(f"{f.relative_to(ROOT)}: el JSON no és correcte ({e})")
         continue
     p.setdefault("slug", f.stem)
+    if form_on:  # textos que només valen amb el formulari a la vista
+        for s in p.get("sections", []):
+            for it in s.get("items", []) if s.get("type") == "steps" else []:
+                it["text"] = it.get("text_form") or it["text"]
     if p["slug"] != f.stem:
         errors.append(f"{f.relative_to(ROOT)}: el camp slug ({p['slug']}) ha de ser igual que el nom del fitxer")
     p["sections"] = prepare_sections(p.get("sections"), str(f.relative_to(ROOT)))

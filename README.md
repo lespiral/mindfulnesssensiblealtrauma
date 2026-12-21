@@ -82,7 +82,7 @@ Secció `form` a `data/pages/reservar.json`; la configuració és a `data/site.j
 
 Sense camp de missatge (advocada, 21/12/2026): només nom, correu i telèfon; `message` s'envia ocult perquè el servei exigeix un missatge. Camps: `web`, `lang`, `nom`, `email`, `telefon`, `missatge`, `pagina`, `privacitat`, `novetats` (casella opcional, sense marcar), `empresa` (trampa) i `t`. La bústia `email` només la llegeix l'Aleix; la confirmació automàtica surt del compte de l'script.
 
-El formulari no surt si falta `endpoint` o `privacy`. **No passis la branca a main sense el «publica» de l'Aleix** (vol publicar els formularis de totes les webs alhora). La política de privacitat es publica amb el formulari.
+El formulari no surt si falta `endpoint` o `privacy`, o si `show` és `false`. **Ara està amagat (`show: false`, 21/12/2026) perquè el servei va respondre `quota`**; per tornar-lo a posar: `"show": true`, `python3 build.py` i publicar. Els textos que només valen amb el formulari van a `text_form` (passos). **No passis la branca a main sense el «publica» de l'Aleix** (vol publicar els formularis de totes les webs alhora). La política de privacitat es publica amb el formulari.
 
 ## Instagram
 

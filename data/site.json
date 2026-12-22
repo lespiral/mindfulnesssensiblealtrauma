@@ -88,7 +88,7 @@
     ]
   },
   "contact_form": {
-    "show": false,
+    "show": true,
     "_": "Formulari de /reservar/ (projecte «Gestor de disseny», 21/12/2026). NO surt a la web mentre falti \"endpoint\" (adreça /exec del servei Apps Script «Formularis de les webs») o el text de privacitat. \"email\" és la bústia que rep i respon: surt als errors i al text sense JavaScript. Vista prèvia: MSAT_FORM_PREVIEW=1 python3 build.py.",
     "endpoint": "https://script.google.com/macros/s/AKfycbxgur7xJoMUv-9Jwinsni7uSuyHP4H1lC4OxiOut9XwwBOqQ4YNQrHbRWMqbeY-ZMGM/exec",
     "web": "mindfulnesssensiblealtrauma.com",

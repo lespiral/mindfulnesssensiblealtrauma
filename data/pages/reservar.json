@@ -15,8 +15,7 @@
       "type": "form",
       "band": "soft",
       "id": "formulario",
-      "title": "Pide tu sesión",
-      "intro": "Tu solicitud llega a un correo que solo lee Aleix. Te respondemos y acordamos el día y la hora."
+      "title": "Pide tu sesión"
     },
     {
       "type": "steps",
@@ -25,8 +24,8 @@
       "items": [
         {
           "title": "Te respondemos",
-          "text": "Por correo, desde lespiral@lespiral.cat.",
-          "text_form": "Por correo, desde mindfulnesssensiblealtrauma@gmail.com."
+          "text": "Te respondemos desde lespiral@lespiral.cat, por teléfono o por WhatsApp.",
+          "text_form": "Te respondemos desde lespiral@lespiral.cat, por teléfono o por WhatsApp."
         },
         {
           "title": "Te informamos",

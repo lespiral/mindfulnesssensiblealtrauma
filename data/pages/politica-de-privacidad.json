@@ -37,7 +37,7 @@
           "h": "Qué datos recogemos",
           "list": [
             "**Al visitar la web:** el servidor que la aloja recibe tu dirección IP y datos técnicos del navegador para poder mostrar la página. No los usamos para identificarte. La web está alojada en GitHub Pages (GitHub, Inc., Estados Unidos).",
-            "**Al escribirnos:** tu nombre, tu correo, tu teléfono (obligatorio en el formulario) y lo que quieras contarnos. Usamos estos datos para responderte por correo y, si hace falta, llamarte o escribirte por WhatsApp. No hace falta que nos cuentes tu historia ni nada sobre tu salud.",
+            "**Al escribirnos (con el formulario, por correo o por WhatsApp):** tu nombre, tu correo, tu teléfono (obligatorio en el formulario) y lo que quieras contarnos. No hace falta que nos cuentes tu historia ni nada sobre tu salud.",
             "**Si haces sesiones:** tu nombre, tu correo, tu teléfono, el día y la hora de las sesiones y los datos necesarios para la factura. Si pagas por transferencia, tu banco nos facilita los datos de la transferencia (nombre de quien paga y cuenta de origen). No tomamos notas ni guardamos ningún registro de lo que hablamos en las sesiones."
           ]
         },

@@ -136,8 +136,12 @@
       <p class="cform__error" id="cf-privacitat-e" data-msg="Marca la casilla de privacidad para poder enviar." hidden></p>
     </div>
     <div class="cform__check">
+      <input id="cf-butlleti" type="checkbox" value="1" data-brevo="{{ cf.brevo }}" data-ok="{{ cf.newsletter_ok }}">
+      <label for="cf-butlleti">{{ cf.newsletter }} <span class="cform__opt">(opcional)</span> <a href="{{ root }}{{ pv.slug }}/">Política de privacidad</a></label>
+    </div>
+    <div class="cform__check">
       <input id="cf-novetats" name="novetats" type="checkbox" value="1">
-      <label for="cf-novetats">{{ cf.info }} <span class="cform__opt">(opcional)</span></label>
+      <label for="cf-novetats">{{ cf.offers }} <span class="cform__opt">(opcional)</span> <a href="{{ root }}{{ pv.slug }}/">Política de privacidad</a></label>
     </div>
     <p class="cform__status" role="status" aria-live="polite"></p>
     <button class="btn btn--primary" type="submit">{{ cf.button }}</button>

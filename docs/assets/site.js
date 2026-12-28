@@ -109,7 +109,16 @@
     }
     function result(data) {
       if (data && data.ok === true) {
-        done.textContent = 'Mensaje enviado. Te hemos enviado un correo de confirmación a ' + form.elements.email.value.trim() + '. Si no lo ves, mira la carpeta de spam.';
+        var mail = form.elements.email.value.trim();
+        done.textContent = 'Mensaje enviado. Te hemos enviado un correo de confirmación a ' + mail + '. Si no lo ves, mira la carpeta de spam.';
+        // Casilla opcional del boletín: solo el correo, al formulario público de Brevo, y solo si el mensaje se ha enviado bien.
+        // Sin cookies (credentials: omit). Brevo envía el correo de confirmación del alta.
+        var news = document.getElementById('cf-butlleti');
+        if (news && news.checked && (news.getAttribute('data-brevo') || '').indexOf('https://') === 0) {
+          var d = new URLSearchParams({ EMAIL: mail, OPT_IN: '1', email_address_check: '', locale: 'en' });
+          fetch(news.getAttribute('data-brevo'), { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, body: d }).catch(function () {});
+          done.textContent += ' ' + news.getAttribute('data-ok');
+        }
         form.hidden = true;
         done.hidden = false;
         done.focus();

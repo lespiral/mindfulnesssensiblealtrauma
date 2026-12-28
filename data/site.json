@@ -97,7 +97,10 @@
     "note": "Usamos tus datos para responderte por correo y, si hace falta, por teléfono o WhatsApp. Más información y tus derechos en la ",
     "note_link": "Política de privacidad",
     "privacy": "He leído y acepto la política de privacidad.",
-    "info": "Quiero recibir por correo información de cursos y actividades de L'Espiral - Elara Social. Puede incluir descuentos, acceso preferente a cursos y recursos gratuitos. Puedo darme de baja cuando quiera.",
+    "newsletter": "Quiero recibir por correo el boletín de L'Espiral - Elara Social, con artículos y actividades (como máximo un correo a la semana).",
+    "newsletter_ok": "Para el boletín recibirás, aparte, un correo para confirmar el alta. Si no te llega, escríbenos a lespiral@lespiral.cat.",
+    "brevo": "https://c0c05098.sibforms.com/v2/serve/MUIFAOlvDLtJJJu2G6RJOKZGiUBkuTuGU8SeUMkYP5WVUthXms1kcJG3mDdHdQMYD7N7wQ_DpQDC0bdULEDauES4mzV5CjuL_TkpJwm24prfVeRaZ302V6YdxyM1JmMdgXARpMPnI0mS8_xUOAUhhjvIUsY0zHbnnyVOWrpSIyUX3J1yiloBe7BYYwTHCGztt01xKkRPic22OW85Uw==",
+    "offers": "Quiero recibir ofertas de cursos y actividades de L'Espiral - Elara Social por correo o WhatsApp.",
     "message": "Quiero que me contactéis para una sesión.",
     "button": "Pedir sesión"
   },

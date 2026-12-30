@@ -14,7 +14,16 @@
   <meta property="og:description" content="{{ page_description or site.description }}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
-  {% if logo %}<meta property="og:image" content="{{ site.publish.url }}assets/img/logo-512.png">{% endif %}
+  {# Imatge per compartir: "og" de la pàgina o, si no en té, la de la portada (tools/genera-og-targeta.py) #}
+  {% set og = page.og if page is defined and page.og else site.home.og %}
+  {% set og_url = site.publish.url ~ "assets/img/" ~ og.file %}
+  <meta property="og:image" content="{{ og_url }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ og.alt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ og_url }}">
   {% if favicon %}<link rel="icon" type="image/png" sizes="48x48" href="{{ aroot }}assets/img/favicon-48.png"><link rel="apple-touch-icon" href="{{ aroot }}assets/img/apple-touch-icon.png">{% endif %}
   <link rel="preload" href="{{ aroot }}assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="{{ aroot }}assets/fonts/lora-500.woff" as="font" type="font/woff" crossorigin>
